@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Jan Lönnqvist / Senior Creative Strategist / Fever</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --dark: #06232c;
+            --darker: #031419;
+            --accent: #eb0052;
+            --accent-glow: rgba(235, 0, 82, 0.3);
+            --white: #ffffff;
+            --off: #f2f3f3;
+            --teal: #0079ca;
+            --green: #18824c;
+            --text: rgba(255,255,255,0.7);
+            --text-dark: rgba(6, 35, 44, 0.6);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--darker);
+            color: var(--white);
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* ── CURSOR TRAIL ── */
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: screen;
+            transition: transform 0.1s;
+        }
+        .trail-ring {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 1.5px solid var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), width 0.2s, height 0.2s;
+            transform: translate(-50%, -50%);
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 24px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            mix-blend-mode: difference;
+        }
+        .nav-name {
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .nav-role {
+            font-weight: 400;
+            font-size: 12px;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+
+        /* ── SCROLL PROGRESS ── */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--teal), var(--green));
+            z-index: 200;
+            width: 0%;
+            transition: width 0.05s linear;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(235,0,82,0.06) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(235,0,82,0.06) 1px, transparent 1px);
+            background-size: 60px 60px;
+            transform: perspective(500px) rotateX(30deg);
+            transform-origin: center 120%;
+            animation: gridPulse 8s ease-in-out infinite;
+        }
+        @keyframes gridPulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+
+        .hero-particles {
+            position: absolute;
+            inset: 0;
+        }
+        .h-particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0;
+            animation: particleFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { opacity: 0; transform: translateY(100vh) scale(0); }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-20vh) scale(1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 24px;
+        }
+        .hero-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 32px;
+            padding: 8px 20px;
+            border: 1px solid var(--accent);
+            border-radius: 30px;
+        }
+        .hero-title {
+            font-size: clamp(48px, 8vw, 120px);
+            font-weight: 900;
+            line-height: 0.95;
+            letter-spacing: -3px;
+            margin-bottom: 24px;
+        }
+        .hero-title .line {
+            display: block;
+            opacity: 0;
+            transform: translateY(60px) rotateX(-15deg);
+            animation: titleReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .hero-title .line:nth-child(2) { animation-delay: 0.15s; }
+        .hero-title .line:nth-child(3) { animation-delay: 0.3s; }
+
+        .hero-title .accent { color: var(--accent); }
+
+        @keyframes titleReveal {
+            to { opacity: 1; transform: translateY(0) rotateX(0); }
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--text);
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.7;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            animation: fadeUp 0.8s 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .scroll-indicator span {
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text);
+        }
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: var(--accent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+        @keyframes scrollPulse {
+            0%, 100% { transform: scaleY(1); opacity: 1; }
+            50% { transform: scaleY(0.3); opacity: 0.3; }
+        }
+
+        /* ── HORIZONTAL MARQUEE DIVIDER ── */
+        .marquee-divider {
+            background: var(--accent);
+            padding: 14px 0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-track {
+            display: inline-flex;
+            animation: marqueeScroll 20s linear infinite;
+        }
+        .marquee-track span {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--white);
+            padding: 0 40px;
+        }
+        @keyframes marqueeScroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* ── SPLIT INTRO ── */
+        .split-intro {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+        }
+        .split-left {
+            background: var(--white);
+            color: var(--dark);
+            padding: 120px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .split-left .bg-letter {
+            position: absolute;
+            font-size: 400px;
+            font-weight: 900;
+            color: rgba(235,0,82,0.04);
+            bottom: -80px;
+            right: -40px;
+            line-height: 1;
+            pointer-events: none;
+        }
+        .split-left .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 32px;
+        }
+        .split-left h2 {
+            font-size: clamp(32px, 4vw, 52px);
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--dark);
+            margin-bottom: 24px;
+        }
+        .split-left p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-dark);
+            max-width: 440px;
+        }
+        .split-right {
+            background: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* FLOATING EXPERIENCE CARDS in split-right */
+        .floating-cards {
+            position: relative;
+            width: 80%;
+            height: 60%;
+        }
+        .float-card {
+            position: absolute;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 28px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .float-card:hover {
+            transform: scale(1.05) !important;
+            border-color: var(--accent);
+        }
+        .float-card .card-year {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        .float-card .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .float-card .card-sub {
+            font-size: 12px;
+            color: var(--text);
+        }
+        .float-card:nth-child(1) { top: 0; left: 0; width: 55%; }
+        .float-card:nth-child(2) { top: 15%; right: 0; width: 50%; }
+        .float-card:nth-child(3) { bottom: 20%; left: 5%; width: 50%; }
+        .float-card:nth-child(4) { bottom: 5%; right: 5%; width: 48%; }
+
+        /* ── PARALLAX TEXT BANDS ── */
+        .text-bands {
+            padding: 80px 0;
+            background: var(--darker);
+            overflow: hidden;
+        }
+        .text-band {
+            font-size: clamp(40px, 7vw, 100px);
+            font-weight: 900;
+            white-space: nowrap;
+            padding: 8px 0;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255,255,255,0.15);
+            line-height: 1.1;
+        }
+        .text-band.filled {
+            color: var(--white);
+            -webkit-text-stroke: none;
+        }
+        .text-band.accent-stroke {
+            -webkit-text-stroke-color: var(--accent);
+        }
+
+        /* ── WHY FEVER ── */
+        .why-fever {
+            background: var(--white);
+            color: var(--dark);
+            padding: 160px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .why-fever .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 40px;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1100px;
+        }
+        .why-left h2 {
+            font-size: clamp(32px, 4vw, 52px);
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--dark);
+            margin-bottom: 24px;
+        }
+        .why-left p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        .why-points {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        .why-point {
+            padding-left: 24px;
+            border-left: 2px solid var(--accent);
+        }
+        .why-point h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+        .why-point p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-dark);
+        }
+
+        /* Parallax shapes in why-fever */
+        .why-shape {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .why-shape-1 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(235,0,82,0.06), transparent 70%);
+            top: 10%;
+            right: -100px;
+        }
+        .why-shape-2 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(0,121,202,0.06), transparent 70%);
+            bottom: 10%;
+            left: -60px;
+        }
+
+        /* ── SKILLS TICKER ── */
+        .skills-section {
+            background: var(--dark);
+            padding: 120px 80px;
+            position: relative;
+        }
+        .skills-section .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 60px;
+        }
+
+        .skills-columns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 48px;
+            max-width: 1100px;
+        }
+        .skill-col h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .skill-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 14px;
+            color: var(--text);
+            transition: color 0.3s, padding-left 0.3s;
+        }
+        .skill-item:hover {
+            color: var(--white);
+            padding-left: 8px;
+        }
+        .skill-item .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .skill-item:hover .dot { opacity: 1; }
+
+        /* ── CASE STUDY / DHL ── */
+        .case-section {
+            background: var(--darker);
+            position: relative;
+            overflow: hidden;
+        }
+        .case-header {
+            padding: 120px 80px 60px;
+        }
+        .case-header .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        .case-header h2 {
+            font-size: clamp(32px, 4vw, 52px);
+            font-weight: 800;
+            line-height: 1.1;
+            max-width: 700px;
+        }
+
+        .case-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2px;
+        }
+        .case-card {
+            background: rgba(255,255,255,0.03);
+            padding: 48px 36px;
+            border-top: 2px solid transparent;
+            transition: background 0.3s, border-color 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .case-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 0;
+            background: var(--accent);
+            transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0.08;
+        }
+        .case-card:hover::before {
+            height: 100%;
+        }
+        .case-card:hover {
+            border-top-color: var(--accent);
+        }
+        .case-card .card-num {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 16px;
+            line-height: 1;
+        }
+        .case-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        .case-card p {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text);
+            position: relative;
+        }
+
+        /* ── EXPERIENCE TIMELINE ── */
+        .experience-section {
+            background: var(--off);
+            color: var(--dark);
+            padding: 160px 80px;
+            position: relative;
+        }
+        .experience-section .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 60px;
+        }
+
+        .timeline {
+            max-width: 900px;
+            position: relative;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), rgba(235,0,82,0.1));
+        }
+        .timeline-item {
+            padding-left: 48px;
+            padding-bottom: 48px;
+            position: relative;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+        .timeline-item .t-period {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+        .timeline-item .t-role {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+        .timeline-item .t-company {
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+        .timeline-item .t-desc {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--text-dark);
+            max-width: 550px;
+        }
+        .timeline-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .timeline-tools span {
+            font-size: 11px;
+            font-weight: 500;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: rgba(235,0,82,0.08);
+            color: var(--accent);
+        }
+
+        /* ── LANGUAGES / PERSONAL ── */
+        .personal-band {
+            background: var(--accent);
+            color: var(--white);
+            padding: 80px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+        }
+        .personal-item h4 {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            opacity: 0.7;
+        }
+        .personal-item p {
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .personal-item .sub {
+            font-size: 13px;
+            font-weight: 400;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+
+        /* ── CTA ── */
+        .cta-section {
+            background: var(--darker);
+            padding: 160px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section .cta-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(235,0,82,0.1), transparent 60%);
+            pointer-events: none;
+        }
+        .cta-section h2 {
+            font-size: clamp(36px, 5vw, 64px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .cta-section p {
+            font-size: 15px;
+            color: var(--text);
+            margin-bottom: 32px;
+            position: relative;
+        }
+        .cta-btn {
+            display: inline-block;
+            padding: 16px 48px;
+            background: var(--accent);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 40px;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 60px rgba(235,0,82,0.3);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--darker);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 40px 80px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text);
+        }
+
+        /* ── SCROLL REVEAL ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            nav { padding: 16px 24px; }
+            .hero-title { letter-spacing: -1px; }
+            .split-intro { grid-template-columns: 1fr; }
+            .split-left { padding: 80px 32px; }
+            .floating-cards { width: 90%; height: auto; padding: 60px 24px; }
+            .float-card { position: relative !important; width: 100% !important; margin-bottom: 16px; top: auto !important; left: auto !important; right: auto !important; bottom: auto !important; }
+            .why-fever { padding: 80px 32px; }
+            .why-grid { grid-template-columns: 1fr; gap: 40px; }
+            .skills-section { padding: 80px 32px; }
+            .skills-columns { grid-template-columns: 1fr; }
+            .case-header { padding: 80px 32px 40px; }
+            .case-cards { grid-template-columns: 1fr 1fr; }
+            .experience-section { padding: 80px 32px; }
+            .personal-band { grid-template-columns: 1fr; padding: 60px 32px; gap: 32px; }
+            .cta-section { padding: 80px 32px; }
+            footer { padding: 32px 24px; flex-direction: column; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cursor-trail" id="cursorDot"></div>
+<div class="trail-ring" id="cursorRing"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<nav>
+    <span class="nav-name">Jan Lönnqvist</span>
+    <span class="nav-role">Senior Creative Strategist</span>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-particles" id="heroParticles"></div>
+    <div class="hero-content">
+        <div class="hero-tag">Application / Fever</div>
+        <h1 class="hero-title">
+            <span class="line">Creative</span>
+            <span class="line"><span class="accent">Strategy</span></span>
+            <span class="line">at Scale</span>
+        </h1>
+        <p class="hero-subtitle">Senior Creative Strategist with 8+ years turning brand vision into high-performing, multi-market creative campaigns.</p>
+    </div>
+    <div class="scroll-indicator">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<!-- ── MARQUEE DIVIDER ── -->
+<div class="marquee-divider">
+    <div class="marquee-track">
+        <span>Strategy</span><span>/</span><span>Creative Direction</span><span>/</span><span>Brand Campaigns</span><span>/</span><span>Data-Driven</span><span>/</span><span>Multi-Market</span><span>/</span><span>AI-Enhanced</span><span>/</span><span>360 Campaigns</span><span>/</span>
+        <span>Strategy</span><span>/</span><span>Creative Direction</span><span>/</span><span>Brand Campaigns</span><span>/</span><span>Data-Driven</span><span>/</span><span>Multi-Market</span><span>/</span><span>AI-Enhanced</span><span>/</span><span>360 Campaigns</span><span>/</span>
+    </div>
+</div>
+
+<!-- ── SPLIT INTRO ── -->
+<section class="split-intro">
+    <div class="split-left">
+        <div class="bg-letter" data-parallax="-0.1">F</div>
+        <div class="section-label reveal-left">About</div>
+        <h2 class="reveal-left">Strategy meets<br>craft meets<br>impact.</h2>
+        <p class="reveal-left">I'm Jan, a designer and creative strategist based in the Netherlands, originally from Finland. For the past 8+ years, I've worked across creative strategy and execution for brands in logistics, beauty, lifestyle, food, and retail / translating business goals and audience insights into campaigns that perform. I work at the intersection of creative vision and data, building scalable systems that deliver on both brand and conversion.</p>
+    </div>
+    <div class="split-right">
+        <div class="floating-cards">
+            <div class="float-card reveal" data-parallax="0.08">
+                <div class="card-year">2024</div>
+                <div class="card-title">Senior Graphic Designer</div>
+                <div class="card-sub">Agency / DHL Campaigns</div>
+            </div>
+            <div class="float-card reveal" data-parallax="-0.06">
+                <div class="card-year">2022 / 2024</div>
+                <div class="card-title">Visual Specialist</div>
+                <div class="card-sub">Rituals Cosmetics / Amsterdam</div>
+            </div>
+            <div class="float-card reveal" data-parallax="0.1">
+                <div class="card-year">2022</div>
+                <div class="card-title">Creative / DTP</div>
+                <div class="card-sub">HelloFresh / Amsterdam</div>
+            </div>
+            <div class="float-card reveal" data-parallax="-0.05">
+                <div class="card-year">2019 / 2020</div>
+                <div class="card-title">Graphic Artist</div>
+                <div class="card-sub">IKEA / On-site</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── PARALLAX TEXT BANDS ── -->
+<section class="text-bands">
+    <div class="text-band" data-scroll-speed="0.5">CREATIVE STRATEGY / DATA-DRIVEN DESIGN / BRAND CAMPAIGNS / MULTI-MARKET</div>
+    <div class="text-band filled" data-scroll-speed="-0.3">ENTERTAINMENT / CULTURE / EXPERIENCES / LIVE EVENTS / GLOBAL REACH</div>
+    <div class="text-band accent-stroke" data-scroll-speed="0.4">360 CAMPAIGNS / AI-ENHANCED / CONVERSION / SCALE / INNOVATION</div>
+</section>
+
+<!-- ── WHY FEVER ── -->
+<section class="why-fever">
+    <div class="why-shape why-shape-1" data-parallax="-0.15"></div>
+    <div class="why-shape why-shape-2" data-parallax="0.12"></div>
+    <div class="section-label reveal">Why Fever</div>
+    <div class="why-grid">
+        <div class="why-left">
+            <h2 class="reveal">Where culture<br>meets creative<br>at scale.</h2>
+            <p class="reveal">Fever's mission to democratize entertainment aligns with how I approach creative work / turning abstract goals into bold, executable campaigns that connect with audiences across markets. Leading creative strategy across 40+ countries with data-driven precision is the challenge I'm built for.</p>
+        </div>
+        <div class="why-points">
+            <div class="why-point reveal">
+                <h4>Multi-Market Experience</h4>
+                <p>Worked on creative campaigns at DHL spanning multiple European markets with localized creative adapted for each region while maintaining brand consistency.</p>
+            </div>
+            <div class="why-point reveal">
+                <h4>Brand to Execution at Scale</h4>
+                <p>At Rituals, worked on seasonal brand campaigns across digital, packaging, and retail / leading key campaign projects from brief to final asset.</p>
+            </div>
+            <div class="why-point reveal">
+                <h4>Data Meets Creative</h4>
+                <p>I use performance insights and cultural signals to inform creative direction. Not guessing / optimizing based on what works and iterating fast.</p>
+            </div>
+            <div class="why-point reveal">
+                <h4>AI-Enhanced Workflows</h4>
+                <p>Actively integrating AI tools into creative production and strategy, from concept generation to asset scaling and performance testing.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section class="skills-section">
+    <div class="section-label reveal">Capabilities</div>
+    <div class="skills-columns">
+        <div class="skill-col reveal">
+            <h3>Strategy</h3>
+            <div class="skill-item"><span>Creative Strategy (360)</span><span class="dot"></span></div>
+            <div class="skill-item"><span>Brand Strategy</span><span class="dot"></span></div>
+            <div class="skill-item"><span>Campaign Planning</span><span class="dot"></span></div>
+            <div class="skill-item"><span>Brief Development</span><span class="dot"></span></div>
+            <div class="skill-item"><span>Multi-Market Adaptation</span><span class="dot"></span></div>
+            <div class="skill-item"><span>Stakeholder Management</span><span class="dot"></span></div>
+        </div>
+        <div class="skill-col reveal">
+            <h3>Creative</h3>
+            <div class="skill-item"><span>Creative Direction</span><span class="dot"></span></div>
+            <div class="skill-item"><span>Visual Design Systems</span><span class="dot"></span></div>
+            <div class="skill-item"><span>Copywriting</span><span class="dot"></span></div>
+            <div class="skill-item"><span>Art Direction</span><span class="dot"></span></div>
+            <div class="skill-item"><span>Motion / Video Direction</span><span class="dot"></span></div>
+            <div class="skill-item"><span>Cross-Platform Content</span><span class="dot"></span></div>
+        </div>
+        <div class="skill-col reveal">
+            <h3>Tools & Systems</h3>
+            <div class="skill-item"><span>Adobe Creative Suite</span><span class="dot"></span></div>
+            <div class="skill-item"><span>Figma</span><span class="dot"></span></div>
+            <div class="skill-item"><span>AI Tools (Midjourney, ChatGPT)</span><span class="dot"></span></div>
+            <div class="skill-item"><span>Performance Analytics</span><span class="dot"></span></div>
+            <div class="skill-item"><span>Project Management</span><span class="dot"></span></div>
+            <div class="skill-item"><span>Presentation Design</span><span class="dot"></span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ── CASE: DHL ── -->
+<section class="case-section">
+    <div class="case-header">
+        <div class="section-label reveal">Case / Agency Work</div>
+        <h2 class="reveal">DHL / Multi-Market<br>Campaign Systems</h2>
+    </div>
+    <div class="case-cards">
+        <div class="case-card reveal">
+            <div class="card-num">01</div>
+            <h4>Strategic Challenge</h4>
+            <p>Develop and maintain high-performing creative campaigns across multiple European markets for DHL, ensuring brand consistency while adapting messaging for local audiences and platforms.</p>
+        </div>
+        <div class="case-card reveal">
+            <div class="card-num">02</div>
+            <h4>Creative Direction</h4>
+            <p>Senior Graphic Designer at agency level handling end-to-end creative production. Built scalable design systems that enabled rapid market adaptation without sacrificing quality.</p>
+        </div>
+        <div class="case-card reveal">
+            <div class="card-num">03</div>
+            <h4>Hammam Campaign</h4>
+            <p>Designed and art-directed the Hammam campaign which achieved the highest sales in the product's history / combining bold creative with data-informed targeting across channels.</p>
+        </div>
+        <div class="case-card reveal">
+            <div class="card-num">04</div>
+            <h4>Scalable Systems</h4>
+            <p>Built template systems and creative frameworks that enabled the team to produce localized campaigns at speed / maintaining brand integrity while optimizing for performance metrics.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ── EXPERIENCE ── -->
+<section class="experience-section">
+    <div class="section-label reveal">Experience</div>
+    <div class="timeline">
+        <div class="timeline-item reveal">
+            <div class="t-period">2024</div>
+            <div class="t-role">Senior Graphic Designer (Agency)</div>
+            <div class="t-company">DHL / Multi-Market Campaigns</div>
+            <div class="t-desc">Senior designer at agency level for DHL's European campaigns. End-to-end creative production from brief through final delivery across markets. Designed the Hammam campaign which achieved the highest sales in the product's history.</div>
+            <div class="timeline-tools">
+                <span>Multi-Market</span>
+                <span>Campaign Design</span>
+                <span>Creative Production</span>
+            </div>
+        </div>
+        <div class="timeline-item reveal">
+            <div class="t-period">2022 / 2024</div>
+            <div class="t-role">Visual Specialist</div>
+            <div class="t-company">Rituals Cosmetics / Amsterdam</div>
+            <div class="t-desc">DTP and graphic design specialist for a global lifestyle brand. Worked on seasonal campaigns across digital, packaging, and retail channels, leading key campaign projects.</div>
+            <div class="timeline-tools">
+                <span>DTP</span>
+                <span>Campaign Design</span>
+                <span>Packaging</span>
+                <span>Retail</span>
+            </div>
+        </div>
+        <div class="timeline-item reveal">
+            <div class="t-period">2022</div>
+            <div class="t-role">Creative / DTP</div>
+            <div class="t-company">HelloFresh / Amsterdam</div>
+            <div class="t-desc">DTP and graphic design with team leading and project management responsibilities for a high-volume food delivery brand.</div>
+            <div class="timeline-tools">
+                <span>DTP</span>
+                <span>Team Leading</span>
+                <span>Project Management</span>
+            </div>
+        </div>
+        <div class="timeline-item reveal">
+            <div class="t-period">2019 / 2020</div>
+            <div class="t-role">Graphic Artist</div>
+            <div class="t-company">IKEA Group</div>
+            <div class="t-desc">DTP and graphic design for one of the world's largest retail brands.</div>
+            <div class="timeline-tools">
+                <span>DTP</span>
+                <span>Graphic Design</span>
+                <span>Retail</span>
+            </div>
+        </div>
+        <div class="timeline-item reveal">
+            <div class="t-period">2019</div>
+            <div class="t-role">Art Director</div>
+            <div class="t-company">Valve / Helsinki</div>
+            <div class="t-desc">Art direction, DTP, and graphic design for creative campaigns.</div>
+            <div class="timeline-tools">
+                <span>Art Direction</span>
+                <span>DTP</span>
+                <span>Graphic Design</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── PERSONAL BAND ── -->
+<div class="personal-band">
+    <div class="personal-item reveal">
+        <h4>Location</h4>
+        <p>Amsterdam, NL</p>
+        <p class="sub">Open to Madrid relocation</p>
+    </div>
+    <div class="personal-item reveal">
+        <h4>Languages</h4>
+        <p>Fluent English, Native Finnish</p>
+        <p class="sub">Working across international teams daily</p>
+    </div>
+    <div class="personal-item reveal">
+        <h4>Education</h4>
+        <p>Bachelor of Culture and Arts</p>
+        <p class="sub">Graphic Design / Helsinki, Finland</p>
+    </div>
+</div>
+
+<!-- ── CTA ── -->
+<section class="cta-section">
+    <div class="cta-bg"></div>
+    <h2 class="reveal">Let's build<br>the future of<br><span style="color: var(--accent)">experiences.</span></h2>
+    <p class="reveal">Ready to bring strategic creative vision to Fever's 300M+ monthly audience.</p>
+    <a href="mailto:jan.lonnqvist@gmail.com" class="cta-btn reveal">Get in Touch</a>
+</section>
+
+<footer>
+    <span>Jan Lönnqvist / 2026</span>
+    <span>jan.lonnqvist@gmail.com</span>
+</footer>
+
+<script>
+// ── Cursor
+const dot = document.getElementById('cursorDot');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, dx = 0, dy = 0;
+
+document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate(${mx - 4}px, ${my - 4}px)`;
+});
+
+function animateCursor() {
+    dx += (mx - dx) * 0.12;
+    dy += (my - dy) * 0.12;
+    ring.style.left = dx + 'px';
+    ring.style.top = dy + 'px';
+    requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// ── Hero particles
+const particleContainer = document.getElementById('heroParticles');
+for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'h-particle';
+    const size = Math.random() * 4 + 2;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDelay = Math.random() * 6 + 's';
+    p.style.animationDuration = (Math.random() * 4 + 4) + 's';
+    particleContainer.appendChild(p);
+}
+
+// ── Scroll progress
+window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    document.getElementById('scrollProgress').style.width = scrolled + '%';
+});
+
+// ── Parallax
+const parallaxEls = document.querySelectorAll('[data-parallax]');
+const textBands = document.querySelectorAll('.text-band');
+
+function updateParallax() {
+    const sy = window.scrollY;
+
+    parallaxEls.forEach(el => {
+        const speed = parseFloat(el.dataset.parallax);
+        const rect = el.getBoundingClientRect();
+        const center = rect.top + rect.height / 2;
+        const offset = (center - window.innerHeight / 2) * speed;
+        el.style.transform = `translateY(${offset}px)`;
+    });
+
+    textBands.forEach(band => {
+        const speed = parseFloat(band.dataset.scrollSpeed);
+        band.style.transform = `translateX(${sy * speed}px)`;
+    });
+
+    requestAnimationFrame(updateParallax);
+}
+updateParallax();
+
+// ── Scroll reveal
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+            setTimeout(() => {
+                entry.target.classList.add('visible');
+            }, i * 80);
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+revealEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
